@@ -20,6 +20,62 @@
 
   > 2.
 
+* ## ESLint
+```js
+{
+    // env: 어떤 환경에서 스크립트를 실행할 것인지 설정
+    "env": {
+        "browser": true,
+        "es2021": true,
+        "node": true
+    },
+    "settings": {
+        "react": {
+            "version": "detect"
+        }
+    },
+    "extends": [
+        "eslint:recommended",
+        "plugin:react/recommended"
+    ],
+    "parserOptions": {
+        // ECMAScript 규격의 JSX 사용 여부: true
+        "ecmaFeatures": {
+            "jsx": true
+        },
+        // 사용할 ECMAScript 버전을 설정
+        "ecmaVersion": "latest",
+        // parser의 export 형태를 설정, react는 module 기반의 import, export 사용
+        "sourceType": "module"
+    },
+    "plugins": [
+        "react"
+    ],
+    "rules": {
+        // 들여쓰기 2칸만 허용
+        "indent": ["error", 2],
+        // var 키워드 사용 불가능
+        "no-var": "error",
+        // asynn 함수 내부에 await 키워드가 없으면 오류 발생
+        "require-await": "error",
+        // ==, != 대신에 ===, !== 사용
+        "eqeqeq": "error"
+    }
+}
+```
+
+* ## Prettier
+```js
+{
+    "tabWidth": 2,
+    "singleQuote": true,
+    "semi": true,
+    "printWidth": 80,
+    "useTabs": false,
+    "bracketSpacing": true
+}
+```
+
 * ## 커밋 컨벤션
   * 커밋 단위는 UI 구현 시에는 컴포넌트 단위, 기능 구현 시에는 구현 하나로 지정한다.
   * 커밋 메세지는 ```#<이슈 번호> - <키워드>: 상세 설명``` 으로 통일한다.
