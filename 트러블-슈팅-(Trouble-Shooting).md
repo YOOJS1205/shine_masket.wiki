@@ -176,6 +176,9 @@ root.render(
   * 당장 렌더링 최적화에 대한 공부는 늦었다고 생각해서 로딩 중일때 사용자에게 알리는 컴포넌트를 만들어 사이에 렌더링했습니다.
   * 렌더링 최적화에 대한 공부를 진행하여 추후에 리팩토링 예정입니다.
 
+<div align="center">
+<img width="250" src="https://user-images.githubusercontent.com/89122773/182029611-c2b48f5d-f23c-4500-8cc3-d0134915f26f.gif" />
+</div>
 
 ## 5. 데이터 업데이트 시점
 
