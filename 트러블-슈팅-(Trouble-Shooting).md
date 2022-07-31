@@ -318,3 +318,32 @@ const getPost = async () => {
     }
   };
 ```
+
+
+## 8. api 불러오기 오류, 그리고 이어지는 map 함수의 오류
+
+- 문제 상황
+    - jsx파일의 Return값 Fragment에서 비동기로 데이터 api가 불러와지지 않음
+- 해결방법
+    - 경로는 제대로 불러온줄 알았는데 경로를 제대로 불러오지 못한것 부터가 시작이었습니다. useEffect로 axios를 불러오고 setPostList 함수에 useState를 담아 postList에 해당 리스트들을 출력할 계획이었습니다. 맨처음에는 `setPostList(res.data)`로 지정해두면 밑에 뜨는 data의 값들이 불러와지고, 이걸 이용해 useState를 집어넣으려 했습니다만 뒤에 posts까지 잡아 넣어줘야 바로 경로를 타고 들어갈 수 있다는 오류를 발견할 수 있었습니다. 
+    - 해당 post값까지 불러와야 map으로 임의의 매개변수로 돌려지는 값에 대응할때 오류없이 경로를 지정해 줄 수 있었습니다.
+    - map을 사용함에 있어서도 key값 사용함에 있어서, 모든 반복되는 값에 대응하는 것이 아닌 변경이 있는 값에다만 지정해 주는 것이라는것 또한 다시한번 깨달을 수 있었습니다.
+```jsx
+useEffect(() => {
+    (async function getPost() {
+      try {
+        const accessToken = localStorage.getItem('accessToken');
+        const res = await axios.get(`https://mandarin.api.weniv.co.kr/post/feed`, {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            'Content-type': 'application/json',
+          },
+        });
+        setPostList(res.data.posts);
+        setIsRendered(true);
+      } catch (error) {
+        console.log(error);
+      }
+    })();
+  }, []);
+```
