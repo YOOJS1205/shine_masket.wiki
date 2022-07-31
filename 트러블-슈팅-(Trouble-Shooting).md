@@ -1,6 +1,6 @@
 > 개발하면서 있었던 이슈와 고민해서 해결한 방법을 기록합니다.
 
-## 1. useEffect
+## 1. useEffect의 특성 및 비동기적 처리 Issue
 * 문제 상황
   * useEffect의 의존성 배열을 사용하여 해당 변수가 변할 때만 렌더링을 시키려고 할 때, useEffect 특성상 마운트될 때도 실행이 되어 문제가 발생하였습니다.
   * 해당 코드에서 마운트될 때 토큰 유효성을 검증하고, 상태가 변하면 그에 맞게 페이지 이동을 기대했습니다.
@@ -37,7 +37,7 @@ useEffect(() => {
 }, [isTokenValid]);
 ```
 * 해결 방법
-  * 따라서, useEffect가 오직 의존성 배열 내부의 상태가 변할때만 실행되도록 코드를 수정했습니다.
+  1. 따라서, useEffect가 오직 의존성 배열 내부의 상태가 변할때만 실행되도록 코드를 수정했습니다.
 ```javascript
 const mount = useRef();
 
@@ -73,6 +73,16 @@ const mount = useRef();
       }, 2000);
     }
   }, [isTokenValid]);
+```
+  2. useEffect의 비동기적 특성을 해결하기 위해서 **useLayoutEffect 훅을 활용**하였습니다.
+```javascript
+useLayoutEffect(() => {
+    setTimeout(() => {
+      if (localStorage.getItem('accessToken') && isTokenValid) {
+        history.push('/home-empty');
+      }
+    }, 2000);
+}, [isTokenValid]);
 ```
 
 ## 2. setState 함수의 비동기 처리 방식
