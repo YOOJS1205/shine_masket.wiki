@@ -254,7 +254,7 @@ useEffect(() => {
 ```jsx
 // UserProfile.jsx
 const { postList } = useSelector((state) => ({
-		postList: state.PostInfoReducer.postList,
+    postList: state.PostInfoReducer.postList,
 }));
 ```
 
